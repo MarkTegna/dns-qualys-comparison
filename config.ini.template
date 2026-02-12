@@ -1,0 +1,80 @@
+# DNS-Qualys Comparison Application Configuration Template
+# Author: Mark Oldham
+# 
+# This is a template configuration file. Copy this file to 'config.ini' and
+# update the values according to your environment.
+#
+# Required parameters must be filled in. Optional parameters can be uncommented
+# and modified if you need to change the default values.
+
+[SQL]
+# SQL Server connection parameters for Qualys database
+
+# server: SQL Server hostname or IP address (REQUIRED)
+# Default: awe-sql02-pd
+server = awe-sql02-pd
+
+# database: Name of the Qualys database (REQUIRED)
+# Default: hqdsQualysApp
+database = hqdsQualysApp
+
+# table: Name of the host table to query (REQUIRED)
+# Default: AssetHost_HOST
+table = AssetHost_HOST
+
+# username: SQL Server authentication username (OPTIONAL)
+# Leave empty to use Windows authentication
+username = 
+
+# password: SQL Server authentication password (OPTIONAL)
+# Leave empty to use Windows authentication
+password = 
+
+# timeout: Connection timeout in seconds (OPTIONAL)
+# Default: 30
+# Uncomment to change:
+# timeout = 30
+
+# port: SQL Server port number (OPTIONAL)
+# Default: 1433
+# Uncomment to change:
+# port = 1433
+
+[DNS]
+# DNS server configuration for PTR record queries
+
+# server: DNS server IP address (REQUIRED)
+# Must be a valid IPv4 address
+# Default: 192.168.168.55
+server = 192.168.168.55
+
+# timeout: DNS query timeout in seconds (OPTIONAL)
+# Default: 5
+# Uncomment to change:
+# timeout = 5
+
+# retries: Number of retry attempts for failed DNS queries (OPTIONAL)
+# Default: 3
+# Uncomment to change:
+# retries = 3
+
+[Output]
+# Output and logging configuration (all parameters are optional)
+
+# output_directory: Directory path for generated reports (OPTIONAL)
+# Reports are saved in XLSX format with timestamp filenames (YYYYMMDD-HH-MM)
+# Default: ./reports
+# Uncomment to change:
+# output_directory = ./reports
+
+# include_summary: Include summary statistics sheet in XLSX report (OPTIONAL)
+# Set to true to include a summary sheet with record counts and statistics
+# Default: true
+# Uncomment to change:
+# include_summary = true
+
+# log_level: Logging verbosity level (OPTIONAL)
+# Valid values: DEBUG, INFO, WARNING, ERROR, CRITICAL
+# Default: INFO
+# Uncomment to change:
+# log_level = INFO
